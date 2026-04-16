@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Freight Calculators — Xindus</title>
+<meta name="description" content="Calculate shipping rates, volumetric weight, duties and taxes for US, UK, Australia, Canada and India Post destinations. All Xindus calculators in one place."/>
+<link rel="icon" type="image/svg+xml" href="logo_dark.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream:      #faf8f4;
+  --cream2:     #f4f1eb;
+  --cream3:     #ede9e0;
+  --linen:      #e8e2d6;
+  --navy:       #1e2d52;
+  --navy-soft:  #2e4070;
+  --navy-muted: #5a6b8a;
+  --amber:      #F49A22;
+  --amber-lt:   #fef4e2;
+  --ink:        #2a3347;
+  --ink-light:  #687a99;
+  --white:      #ffffff;
+  --green:      #16a34a;
+  --green-lt:   #f0fdf4;
+  --red:        #b91c1c;
+  --red-lt:     #fff5f5;
+  --yellow-lt:  #fffbeb;
+  --yellow-bd:  #fcd34d;
+
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body:    'Jost', sans-serif;
+  --r: 12px; --r-lg: 24px; --r-xl: 40px;
+  --sh-xs: 0 2px 8px rgba(30,45,82,.06);
+  --sh-sm: 0 4px 20px rgba(30,45,82,.09);
+  --sh-md: 0 8px 40px rgba(30,45,82,.12);
+  --sh-amber: 0 6px 28px rgba(244,154,34,.25);
+  --ease: cubic-bezier(.25,.8,.25,1);
+  --t: .4s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1160px,94%);margin-inline:auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ── NAV ── */
+#nav{position:fixed;inset:0 0 auto;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(250,248,244,.93);backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+#nav.scrolled{border-bottom-color:var(--cream3);box-shadow:0 1px 20px rgba(30,45,82,.07)}
+.nav-logo img{height:32px;width:auto}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--ink-light);transition:color .22s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--amber);transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a.cur{color:var(--navy)}
+.nav-links a:hover::after,.nav-links a.cur::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:var(--t);border-radius:3px;padding:11px 24px;letter-spacing:.02em}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-soft);transform:translateY(-1px);box-shadow:var(--sh-sm)}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:var(--sh-amber)}
+.btn-amber:hover{background:#e08a10;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--linen);padding:10px 22px}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#15803d;transform:translateY(-1px)}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.burger span{width:22px;height:1.5px;background:var(--navy);display:block;border-radius:2px}
+.mob-menu{display:none;position:fixed;inset:66px 0 0;background:var(--cream);z-index:190;flex-direction:column;padding:28px 6%;gap:4px;border-top:1px solid var(--cream3);overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1rem;font-weight:500;color:var(--navy);padding:12px 0;border-bottom:1px solid var(--cream3)}
+
+/* ── PAGE HERO ── */
+.pg-hero{padding:110px 5% 64px;background:var(--navy);position:relative;overflow:hidden}
+.pg-hero-glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;pointer-events:none}
+.phg1{width:500px;height:500px;background:#2e4070;top:-150px;right:-80px}
+.phg2{width:300px;height:300px;background:rgba(244,154,34,.14);bottom:-80px;left:-40px}
+.pg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.pg-hero-inner{position:relative;z-index:1}
+.pg-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px}
+.pg-label-line{width:24px;height:1.5px;background:var(--amber);flex-shrink:0}
+.pg-label span{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.pg-hero h1{font-family:var(--display);font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:300;color:#fff;margin-bottom:14px;line-height:1.12;letter-spacing:-.02em}
+.pg-hero h1 em{font-style:italic;color:rgba(245,184,74,.85);font-weight:300}
+.pg-hero p{font-size:.96rem;font-weight:300;color:rgba(255,255,255,.48);max-width:560px;line-height:1.8;margin-bottom:32px}
+
+/* Calculator quick-nav pills */
+.calc-nav-pills{display:flex;flex-wrap:wrap;gap:8px}
+.cnp{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.65);background:rgba(255,255,255,.06);cursor:pointer;transition:var(--t);text-decoration:none}
+.cnp:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.cnp.own{border-color:rgba(244,154,34,.4);color:rgba(245,184,74,.9);background:rgba(244,154,34,.08)}
+.cnp.own:hover{background:rgba(244,154,34,.18);color:var(--amber)}
+.cnp.ext{border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+
+/* ── MAIN LAYOUT ── */
+.calc-page{padding:60px 5% 100px;background:var(--cream)}
+.calc-section{margin-bottom:72px}
+.section-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+.section-label-line{width:20px;height:1.5px;background:var(--amber);flex-shrink:0}
+.section-label span{font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-muted)}
+.section-title{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:400;color:var(--navy);margin-bottom:8px;line-height:1.2;letter-spacing:-.01em}
+.section-title em{font-style:italic;font-weight:300;color:var(--navy-soft)}
+.section-desc{font-size:.88rem;font-weight:300;color:var(--ink-light);margin-bottom:32px;max-width:600px;line-height:1.75}
+
+/* ── CALC CARD ── */
+.calc-card{background:var(--white);border-radius:var(--r-xl);border:1px solid var(--cream3);box-shadow:var(--sh-xs);overflow:hidden}
+.calc-card-header{padding:28px 36px 0;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.calc-card-header h3{font-family:var(--display);font-size:1.35rem;font-weight:400;color:var(--navy);margin-bottom:4px}
+.calc-card-header p{font-size:.83rem;font-weight:300;color:var(--ink-light);line-height:1.65}
+.service-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;margin-top:4px}
+.tag-own{background:rgba(22,163,74,.1);color:var(--green);border:1px solid rgba(22,163,74,.25)}
+.tag-partner{background:var(--amber-lt);color:#92400e;border:1px solid rgba(244,154,34,.3)}
+.tag-external{background:var(--cream2);color:var(--navy-muted);border:1px solid var(--linen)}
+.calc-body{padding:28px 36px 36px}
+
+/* ── FORM ELEMENTS ── */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:0}
+.fg label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--navy-muted)}
+.fg input,.fg select{padding:11px 14px;border:1.5px solid var(--linen);border-radius:var(--r);font-family:var(--body);font-size:.9rem;color:var(--ink);background:var(--cream2);width:100%;transition:border .2s,box-shadow .2s;appearance:none}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0 0 3px rgba(46,64,112,.08);background:var(--white)}
+.fg input::placeholder{color:#b8c0ce}
+.fg .fg-hint{font-size:.71rem;color:var(--ink-light);font-weight:300;margin-top:3px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-grid .third{grid-column:span 1}
+
+/* ── INFO BOX ── */
+.info-box{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--r);margin-bottom:20px;font-size:.82rem;line-height:1.65}
+.info-box.blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.info-box.amber{background:var(--yellow-lt);border:1px solid var(--yellow-bd);color:#78350f}
+.info-box.green{background:var(--green-lt);border:1px solid rgba(22,163,74,.3);color:var(--green)}
+.info-box.red{background:var(--red-lt);border:1px solid #fca5a5;color:var(--red)}
+.info-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+
+/* ── RESULT PANEL ── */
+.result-panel{margin-top:24px;background:var(--navy);border-radius:var(--r-lg);padding:26px 30px;display:none}
+.result-panel.show{display:block}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-bottom:20px}
+.res-item{}
+.res-lbl{font-size:.63rem;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.38);margin-bottom:5px}
+.res-val{font-family:var(--display);font-size:1.9rem;font-weight:400;color:#fff;line-height:1}
+.res-val.big{font-size:2.4rem}
+.res-sub{font-size:.69rem;color:rgba(255,255,255,.32);margin-top:4px}
+.result-footer{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.result-note{font-size:.76rem;font-weight:300;color:rgba(255,255,255,.38);max-width:400px;line-height:1.6}
+.surcharge-bar{margin-top:16px;padding:14px 16px;background:rgba(244,154,34,.12);border:1px solid rgba(244,154,34,.3);border-radius:var(--r);display:none}
+.surcharge-bar.show{display:flex;align-items:flex-start;gap:10px}
+.sb-text{font-size:.8rem;color:rgba(245,184,74,.95);line-height:1.6}
+.sb-text strong{font-weight:700}
+
+/* Dim error */
+.dim-err{margin-top:14px;padding:11px 15px;background:var(--red-lt);border:1.5px solid #fca5a5;border-radius:var(--r);color:var(--red);font-size:.82rem;font-weight:500;display:none}
+.dim-err.show{display:block}
+
+/* ── EXTERNAL CALCULATOR EMBED CARDS ── */
+.ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ext-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--cream3);padding:28px;box-shadow:var(--sh-xs);transition:var(--t);display:flex;flex-direction:column}
+.ext-card:hover{box-shadow:var(--sh-sm);transform:translateY(-3px);border-color:transparent}
+.ext-icon{font-size:2rem;margin-bottom:14px}
+.ext-card h4{font-family:var(--display);font-size:1.1rem;font-weight:500;color:var(--navy);margin-bottom:8px;line-height:1.3}
+.ext-card p{font-size:.82rem;font-weight:300;color:var(--ink-light);line-height:1.7;flex:1;margin-bottom:18px}
+.ext-card a{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--cream2);border:1px solid var(--linen);border-radius:3px;font-size:.8rem;font-weight:600;color:var(--navy);transition:var(--t)}
+.ext-card a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ext-flag{font-size:.85rem;margin-right:3px}
+
+/* Dim rules */
+.dim-rules{display:flex;align-items:stretch;gap:0;background:var(--cream2);border-radius:var(--r);border:1px solid var(--linen);margin-bottom:20px;overflow:hidden}
+.dim-rule{flex:1;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.dim-rule:not(:last-child){border-right:1px solid var(--linen)}
+.dim-rule-ico{font-size:1.1rem;flex-shrink:0}
+.dim-rule-lbl{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-light);margin-bottom:2px}
+.dim-rule-val{font-size:.85rem;font-weight:600;color:var(--navy)}
+
+/* divisor pill */
+.divisor-pill{padding:11px 14px;background:var(--cream2);border:1.5px solid var(--linen);border-radius:var(--r);font-size:.88rem;font-weight:600;color:var(--navy-muted);display:flex;align-items:center;height:44px}
+
+/* ── HSN SUGGESTIONS ── */
+.hsn-suggestions{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--linen);border-radius:0 0 var(--r) var(--r);max-height:200px;overflow-y:auto;z-index:100;box-shadow:var(--sh-sm);display:none}
+.hsn-suggestions.open{display:block}
+.hsn-item{padding:9px 14px;cursor:pointer;font-size:.83rem;transition:background .15s;border-bottom:1px solid var(--cream3)}
+.hsn-item:hover{background:var(--cream2)}
+.hsn-item .hsn-code{font-weight:700;color:var(--navy);margin-right:8px}
+.hsn-item .hsn-desc{color:var(--ink-light)}
+.hsn-item .hsn-duty{float:right;font-weight:700;color:var(--amber)}
+.fg-relative{position:relative}
+
+/* ── RATE TABLE TOGGLE ── */
+.rate-table-toggle{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--navy-muted);cursor:pointer;margin-top:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--linen);background:var(--cream2);transition:var(--t)}
+.rate-table-toggle:hover{color:var(--navy);background:var(--cream3)}
+.rate-table-wrap{margin-top:14px;max-height:240px;overflow-y:auto;border-radius:var(--r);border:1px solid var(--linen);display:none}
+.rate-table-wrap.open{display:block}
+.rate-table{width:100%;border-collapse:collapse;font-size:.79rem}
+.rate-table th{background:var(--cream2);color:var(--navy-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.65rem;padding:9px 14px;text-align:left;position:sticky;top:0;border-bottom:1px solid var(--linen)}
+.rate-table td{padding:8px 14px;border-bottom:1px solid var(--cream3);color:var(--ink)}
+.rate-table tr:last-child td{border-bottom:none}
+.rate-table tr.highlight td{background:#fff9ef;font-weight:700;color:var(--navy)}
+
+/* Responsive */
+@media(max-width:1024px){.ext-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full,.form-grid .third{grid-column:1/-1}
+  .calc-card-header,.calc-body{padding-left:22px;padding-right:22px}
+  .ext-grid{grid-template-columns:1fr}
+  .calc-nav-pills{gap:6px}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .dim-rules{flex-direction:column}
+  .dim-rule:not(:last-child){border-right:none;border-bottom:1px solid var(--linen)}
+}
+@media(max-width:480px){.result-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="logo_dark.svg" alt="Xindus"/></a>
+  <div class="nav-links">
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="calculators.html" class="cur">Calculators</a>
+    <a href="blogs.html">Blog</a>
+    <a href="track.html">Track</a>
+  </div>
+  <div class="nav-cta">
+    <a href="track.html" class="btn btn-ghost">Track Shipment</a>
+    <a href="index.html#cta" class="btn btn-amber">Get a Quote</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html#about" onclick="closeMenu()">About</a>
+  <a href="index.html#services" onclick="closeMenu()">Services</a>
+  <a href="calculators.html">Calculators</a>
+  <a href="blogs.html">Blog</a>
+  <a href="track.html" onclick="closeMenu()">Track Shipment</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="pg-hero">
+  <div class="pg-hero-glow phg1"></div>
+  <div class="pg-hero-glow phg2"></div>
+  <div class="pg-dots"></div>
+  <div class="container">
+    <div class="pg-hero-inner">
+      <div class="pg-label"><div class="pg-label-line"></div><span>Smart Tools</span></div>
+      <h1>All Freight<br><em>Calculators</em></h1>
+      <p>Instant rates, volumetric weight, duties and taxes — all in one place. Every calculation is GST-inclusive. All shipments depart from <strong style="color:rgba(255,255,255,.7)">New Delhi (DEL) — IGI Airport.</strong></p>
+      <div class="calc-nav-pills">
+        <a href="#sec-usa" class="cnp own">🇺🇸 USA Express</a>
+        <a href="#sec-usa-lite" class="cnp own">🇺🇸 USA Lite</a>
+        <a href="#sec-aus" class="cnp own">🇦🇺 Australia</a>
+        <a href="#sec-vol" class="cnp own">📐 Volumetric Weight</a>
+        <a href="#sec-duty" class="cnp own">🧾 Duty Calculator</a>
+        <a href="#sec-uk" class="cnp ext">🇬🇧 UK (External)</a>
+        <a href="#sec-canada" class="cnp ext">🇨🇦 Canada (External)</a>
+        <a href="#sec-indiapost" class="cnp ext">🌐 India Post (External)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="calc-page">
+  <div class="container">
+
+    <!-- ════════════════════════════════════
+         USA EXPRESS CALCULATOR
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-usa">
+      <div class="section-label"><div class="section-label-line"></div><span>Own Direct Service</span></div>
+      <div class="section-title">🇺🇸 USA — <em>Xindus Express</em></div>
+      <div class="section-desc">7–10 business days · Direct service from New Delhi (DEL). Rates include 18% GST.</div>
+
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div>
+            <h3>USA Express Rate Calculator</h3>
+            <p>Enter your package details — volumetric weight is calculated automatically.</p>
+          </div>
+          <span class="service-tag tag-own">✈ Xindus Direct</span>
+        </div>
+        <div class="calc-body">
+          <!-- Dim rules -->
+          <div class="dim-rules">
+            <div class="dim-rule"><div class="dim-rule-ico">📏</div><div><div class="dim-rule-lbl">Longest Side</div><div class="dim-rule-val">Max 120 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📐</div><div><div class="dim-rule-lbl">2nd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📦</div><div><div class="dim-rule-lbl">3rd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="fg">
+              <label>Length (cm)</label>
+              <input type="number" id="ue-l" placeholder="e.g. 40" min="1" max="120" oninput="calcUSAExpress()"/>
+            </div>
+            <div class="fg">
+              <label>Width (cm)</label>
+              <input type="number" id="ue-w" placeholder="e.g. 30" min="1" max="90" oninput="calcUSAExpress()"/>
+            </div>
+            <div class="fg">
+              <label>Height (cm)</label>
+              <input type="number" id="ue-h" placeholder="e.g. 20" min="1" max="90" oninput="calcUSAExpress()"/>
+            </div>
+            <div class="fg">
+              <label>Actual Weight (kg)</label>
+              <input type="number" id="ue-a" placeholder="e.g. 2.5" min="0.01" max="10" step="0.01" oninput="calcUSAExpress()"/>
+              <span class="fg-hint">Max 10 kg per piece for Express</span>
+            </div>
+            <div class="fg">
+              <label>Number of Pieces</label>
+              <input type="number" id="ue-p" value="1" min="1" oninput="calcUSAExpress()"/>
+            </div>
+            <div class="fg">
+              <label>Divisor (fixed)</label>
+              <div class="divisor-pill">÷ 5000 &nbsp;·&nbsp; Courier Standard</div>
+            </div>
+          </div>
+
+          <div class="dim-err" id="ue-err"></div>
+
+          <div class="result-panel" id="ue-result">
+            <div class="result-grid">
+              <div class="res-item">
+                <div class="res-lbl">Volumetric Weight</div>
+                <div class="res-val" id="ue-vol">—</div>
+                <div class="res-sub">kg per piece</div>
+              </div>
+              <div class="res-item">
+                <div class="res-lbl">Chargeable Weight</div>
+                <div class="res-val" id="ue-ch">—</div>
+                <div class="res-sub" id="ue-ch-basis">per piece</div>
+              </div>
+              <div class="res-item">
+                <div class="res-lbl">Base Freight</div>
+                <div class="res-val" id="ue-base">—</div>
+                <div class="res-sub">excl. GST · per piece</div>
+              </div>
+              <div class="res-item">
+                <div class="res-lbl">Total (incl. 18% GST)</div>
+                <div class="res-val big" id="ue-total">—</div>
+                <div class="res-sub" id="ue-pieces-note">for all pieces</div>
+              </div>
+            </div>
+            <div class="surcharge-bar" id="ue-surcharge">
+              <span style="font-size:1.2rem;flex-shrink:0">⚠️</span>
+              <div class="sb-text"><strong>Box Surcharge Applicable:</strong> One or more pieces exceeds 22 kg actual weight. An additional surcharge of <strong>₹2,500 – ₹3,500 per box</strong> will apply at booking.</div>
+            </div>
+            <div class="result-footer">
+              <div class="result-note">Rate basis: Xindus Express 7–10 business days. Transit from New Delhi IGI. GST @ 18% included. Surcharges, remote area fees and fuel surcharge may vary.</div>
+              <a href="index.html#cta" class="btn btn-amber">Get Exact Quote →</a>
+            </div>
+          </div>
+
+          <!-- Rate table toggle -->
+          <button class="rate-table-toggle" onclick="toggleTable('ue-table')">📋 View Full Rate Card</button>
+          <div class="rate-table-wrap" id="ue-table">
+            <table class="rate-table">
+              <thead><tr><th>Weight Slab</th><th>Rate (₹, excl. GST)</th></tr></thead>
+              <tbody id="ue-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         USA LITE CALCULATOR
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-usa-lite">
+      <div class="section-label"><div class="section-label-line"></div><span>Own Direct Service</span></div>
+      <div class="section-title">🇺🇸 USA — <em>Xindus Lite</em></div>
+      <div class="section-desc">10–15 business days · Economy service. Rates per kg for >10 kg shipments. Includes 18% GST.</div>
+
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div>
+            <h3>USA Lite Rate Calculator</h3>
+            <p>Best value for non-urgent shipments. Ideal for heavier consignments above 10 kg.</p>
+          </div>
+          <span class="service-tag tag-own">✈ Xindus Direct</span>
+        </div>
+        <div class="calc-body">
+          <div class="dim-rules">
+            <div class="dim-rule"><div class="dim-rule-ico">📏</div><div><div class="dim-rule-lbl">Longest Side</div><div class="dim-rule-val">Max 120 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📐</div><div><div class="dim-rule-lbl">2nd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📦</div><div><div class="dim-rule-lbl">3rd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+          </div>
+          <div class="form-grid">
+            <div class="fg"><label>Length (cm)</label><input type="number" id="ul-l" placeholder="e.g. 60" min="1" max="120" oninput="calcUSALite()"/></div>
+            <div class="fg"><label>Width (cm)</label><input type="number" id="ul-w" placeholder="e.g. 40" min="1" max="90" oninput="calcUSALite()"/></div>
+            <div class="fg"><label>Height (cm)</label><input type="number" id="ul-h" placeholder="e.g. 30" min="1" max="90" oninput="calcUSALite()"/></div>
+            <div class="fg"><label>Actual Weight (kg)</label><input type="number" id="ul-a" placeholder="e.g. 12" min="0.01" step="0.01" oninput="calcUSALite()"/></div>
+            <div class="fg"><label>Number of Pieces</label><input type="number" id="ul-p" value="1" min="1" oninput="calcUSALite()"/></div>
+            <div class="fg"><label>Divisor (fixed)</label><div class="divisor-pill">÷ 5000 &nbsp;·&nbsp; Courier Standard</div></div>
+          </div>
+          <div class="dim-err" id="ul-err"></div>
+          <div class="result-panel" id="ul-result">
+            <div class="result-grid">
+              <div class="res-item"><div class="res-lbl">Volumetric Weight</div><div class="res-val" id="ul-vol">—</div><div class="res-sub">kg per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Chargeable Weight</div><div class="res-val" id="ul-ch">—</div><div class="res-sub" id="ul-ch-basis">per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Base Freight</div><div class="res-val" id="ul-base">—</div><div class="res-sub">excl. GST · per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Total (incl. 18% GST)</div><div class="res-val big" id="ul-total">—</div><div class="res-sub" id="ul-pieces-note">for all pieces</div></div>
+            </div>
+            <div class="surcharge-bar" id="ul-surcharge">
+              <span style="font-size:1.2rem;flex-shrink:0">⚠️</span>
+              <div class="sb-text"><strong>Box Surcharge Applicable:</strong> One or more pieces exceeds 22 kg actual weight. An additional surcharge of <strong>₹2,500 – ₹3,500 per box</strong> will apply at booking.</div>
+            </div>
+            <div class="result-footer">
+              <div class="result-note">Rate basis: Xindus Lite 10–15 business days. Enterprise rates. For >10 kg, per-kg rate applies to total chargeable weight. GST @ 18% included.</div>
+              <a href="index.html#cta" class="btn btn-amber">Get Exact Quote →</a>
+            </div>
+          </div>
+          <button class="rate-table-toggle" onclick="toggleTable('ul-table')">📋 View Full Rate Card</button>
+          <div class="rate-table-wrap" id="ul-table">
+            <table class="rate-table"><thead><tr><th>Weight Slab</th><th>Rate (₹, excl. GST)</th></tr></thead><tbody id="ul-table-body"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         AUSTRALIA CALCULATOR
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-aus">
+      <div class="section-label"><div class="section-label-line"></div><span>Own Direct Service</span></div>
+      <div class="section-title">🇦🇺 Australia — <em>Xindus Xpress</em></div>
+      <div class="section-desc">10–12 business days · Direct service from New Delhi (DEL). Rate card in grams. Includes 18% GST.</div>
+
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div>
+            <h3>Australia Xpress Rate Calculator</h3>
+            <p>Enter dimensions and weight — chargeable weight and freight charges calculated instantly.</p>
+          </div>
+          <span class="service-tag tag-own">✈ Xindus Direct</span>
+        </div>
+        <div class="calc-body">
+          <div class="dim-rules">
+            <div class="dim-rule"><div class="dim-rule-ico">📏</div><div><div class="dim-rule-lbl">Longest Side</div><div class="dim-rule-val">Max 120 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📐</div><div><div class="dim-rule-lbl">2nd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📦</div><div><div class="dim-rule-lbl">3rd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+          </div>
+          <div class="form-grid">
+            <div class="fg"><label>Length (cm)</label><input type="number" id="au-l" placeholder="e.g. 40" min="1" max="120" oninput="calcAUS()"/></div>
+            <div class="fg"><label>Width (cm)</label><input type="number" id="au-w" placeholder="e.g. 30" min="1" max="90" oninput="calcAUS()"/></div>
+            <div class="fg"><label>Height (cm)</label><input type="number" id="au-h" placeholder="e.g. 20" min="1" max="90" oninput="calcAUS()"/></div>
+            <div class="fg"><label>Actual Weight (kg)</label><input type="number" id="au-a" placeholder="e.g. 3.5" min="0.01" step="0.01" oninput="calcAUS()"/></div>
+            <div class="fg"><label>Number of Pieces</label><input type="number" id="au-p" value="1" min="1" oninput="calcAUS()"/></div>
+            <div class="fg"><label>Divisor (fixed)</label><div class="divisor-pill">÷ 5000 &nbsp;·&nbsp; Courier Standard</div></div>
+          </div>
+          <div class="dim-err" id="au-err"></div>
+          <div class="result-panel" id="au-result">
+            <div class="result-grid">
+              <div class="res-item"><div class="res-lbl">Volumetric Weight</div><div class="res-val" id="au-vol">—</div><div class="res-sub">kg per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Chargeable Weight</div><div class="res-val" id="au-ch">—</div><div class="res-sub" id="au-ch-basis">per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Base Freight</div><div class="res-val" id="au-base">—</div><div class="res-sub">excl. GST · per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Total (incl. 18% GST)</div><div class="res-val big" id="au-total">—</div><div class="res-sub" id="au-pieces-note">for all pieces</div></div>
+            </div>
+            <div class="surcharge-bar" id="au-surcharge">
+              <span style="font-size:1.2rem;flex-shrink:0">⚠️</span>
+              <div class="sb-text"><strong>Box Surcharge Applicable:</strong> One or more pieces exceeds 22 kg actual weight. An additional surcharge of <strong>₹2,500 – ₹3,500 per box</strong> will apply at booking.</div>
+            </div>
+            <div class="result-footer">
+              <div class="result-note">Rate basis: Xindus Xpress 10–12 business days. Transit from New Delhi IGI. GST @ 18% included. For shipments >100 kg, contact us for a custom quote.</div>
+              <a href="index.html#cta" class="btn btn-amber">Get Exact Quote →</a>
+            </div>
+          </div>
+          <button class="rate-table-toggle" onclick="toggleTable('au-table')">📋 View Full Rate Card</button>
+          <div class="rate-table-wrap" id="au-table">
+            <table class="rate-table"><thead><tr><th>Weight Range</th><th>Rate (₹, excl. GST)</th></tr></thead><tbody id="au-table-body"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         VOLUMETRIC WEIGHT
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-vol">
+      <div class="section-label"><div class="section-label-line"></div><span>Universal Tool</span></div>
+      <div class="section-title">📐 <em>Volumetric Weight</em> Calculator</div>
+      <div class="section-desc">Find out whether actual or volumetric weight is chargeable — applicable to all destinations.</div>
+
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div>
+            <h3>Volumetric Weight Calculator</h3>
+            <p>Divisor fixed at <strong>5000</strong> (Courier Standard). Chargeable = greater of actual or volumetric weight.</p>
+          </div>
+          <span class="service-tag tag-own">Universal</span>
+        </div>
+        <div class="calc-body">
+          <div class="dim-rules">
+            <div class="dim-rule"><div class="dim-rule-ico">📏</div><div><div class="dim-rule-lbl">Longest Side</div><div class="dim-rule-val">Max 120 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📐</div><div><div class="dim-rule-lbl">2nd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+            <div class="dim-rule"><div class="dim-rule-ico">📦</div><div><div class="dim-rule-lbl">3rd Longest</div><div class="dim-rule-val">Max 90 cm</div></div></div>
+          </div>
+          <div class="form-grid">
+            <div class="fg"><label>Length (cm)</label><input type="number" id="vw-l" placeholder="e.g. 60" min="1" oninput="calcVol()"/></div>
+            <div class="fg"><label>Width (cm)</label><input type="number" id="vw-w" placeholder="e.g. 40" min="1" oninput="calcVol()"/></div>
+            <div class="fg"><label>Height (cm)</label><input type="number" id="vw-h" placeholder="e.g. 30" min="1" oninput="calcVol()"/></div>
+            <div class="fg"><label>Actual Weight per box (kg)</label><input type="number" id="vw-a" placeholder="e.g. 5" min="0.1" step="0.1" oninput="calcVol()"/></div>
+            <div class="fg"><label>Number of Pieces</label><input type="number" id="vw-p" value="1" min="1" oninput="calcVol()"/></div>
+            <div class="fg"><label>Divisor</label><div class="divisor-pill">÷ 5000 &nbsp;·&nbsp; Courier Standard</div></div>
+          </div>
+          <div class="dim-err" id="vw-err"></div>
+          <div class="result-panel" id="vw-result">
+            <div class="result-grid">
+              <div class="res-item"><div class="res-lbl">Volumetric Weight</div><div class="res-val" id="vw-vol">—</div><div class="res-sub">kg per piece</div></div>
+              <div class="res-item"><div class="res-lbl">Actual Weight</div><div class="res-val" id="vw-act">—</div><div class="res-sub">kg total</div></div>
+              <div class="res-item"><div class="res-lbl">Chargeable Weight</div><div class="res-val" id="vw-ch">—</div><div class="res-sub" id="vw-basis">—</div></div>
+            </div>
+            <div class="surcharge-bar" id="vw-surcharge">
+              <span style="font-size:1.2rem;flex-shrink:0">⚠️</span>
+              <div class="sb-text"><strong>Box Surcharge Applicable:</strong> One or more boxes exceeds 22 kg. Surcharge of <strong>₹2,500 – ₹3,500 per box</strong> applies at booking.</div>
+            </div>
+            <div class="result-footer">
+              <div class="result-note">Use this to determine whether you are billed on actual or volumetric weight before booking any service.</div>
+              <a href="index.html#cta" class="btn btn-amber">Book Now →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         DUTY / LANDED COST CALCULATOR
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-duty">
+      <div class="section-label"><div class="section-label-line"></div><span>Trade Intelligence</span></div>
+      <div class="section-title">🧾 Duty & <em>Landed Cost</em> Calculator</div>
+      <div class="section-desc">Estimate total landed cost including freight, US duties (tariff + base), and destination GST. FOB value must be at least $1.</div>
+
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div>
+            <h3>Duty & Landed Cost Estimator</h3>
+            <p>Enter product details and declared value — we estimate your complete landed cost at destination.</p>
+          </div>
+          <span class="service-tag tag-own">All Destinations</span>
+        </div>
+        <div class="calc-body">
+          <div class="form-grid">
+            <div class="fg full">
+              <label>Product / HSN Description</label>
+              <div class="fg-relative">
+                <input type="text" id="dt-hsn" placeholder="e.g. Cotton T-shirts, Electronics, Leather shoes…" autocomplete="off" oninput="hsnSearch()" onfocus="hsnSearch()"/>
+                <div class="hsn-suggestions" id="hsn-drop"></div>
+              </div>
+              <span class="fg-hint">Start typing to search common product categories and their duty rates</span>
+            </div>
+            <div class="fg">
+              <label>Destination Country</label>
+              <select id="dt-country" onchange="updateDutyCountry()">
+                <option value="US">🇺🇸 United States</option>
+                <option value="UK">🇬🇧 United Kingdom</option>
+                <option value="AU">🇦🇺 Australia</option>
+                <option value="CA">🇨🇦 Canada</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>FOB Value (USD) <span style="font-weight:300;text-transform:none;letter-spacing:0">— min $1</span></label>
+              <input type="number" id="dt-fob" placeholder="e.g. 500" min="1" step="0.01"/>
+              <span class="fg-hint">Declared commercial value. Cannot be below $1.</span>
+            </div>
+            <div class="fg">
+              <label>Base Duty % <span style="font-weight:300;text-transform:none;letter-spacing:0">(auto-filled or override)</span></label>
+              <input type="number" id="dt-base-duty" placeholder="e.g. 5" min="0" max="100" step="0.1"/>
+              <span class="fg-hint" id="dt-base-duty-hint">Enter or confirm base import duty %</span>
+            </div>
+            <div class="fg" id="dt-tariff-wrap">
+              <label>US Tariff (Fixed)</label>
+              <div class="divisor-pill" style="height:auto;padding:11px 14px;background:#fff8ee;border-color:#fcd34d;color:#92400e;font-weight:700;letter-spacing:.02em">
+                🔒 10% — Current US Reciprocal Tariff (fixed)
+              </div>
+              <input type="hidden" id="dt-tariff" value="10"/>
+              <span class="fg-hint">Fixed at 10%. We will update this if US tariff policy changes.</span>
+            </div>
+            <div class="fg">
+              <label>Freight Charges (₹)</label>
+              <input type="number" id="dt-freight" placeholder="Use a calculator above first" min="0"/>
+              <span class="fg-hint">Enter total freight incl. GST from calculator above</span>
+            </div>
+          </div>
+
+          <div class="info-box amber" id="dt-fob-warn" style="display:none">
+            <span class="info-icon">⚠️</span>
+            <span>FOB value cannot be declared below <strong>$1 USD</strong>. Please enter a valid declared value.</span>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="calcDuty()">Calculate Landed Cost →</button>
+            <button class="btn btn-ghost" onclick="resetDuty()">Reset</button>
+          </div>
+
+          <div class="result-panel" id="dt-result">
+            <div class="result-grid">
+              <div class="res-item"><div class="res-lbl">FOB Value</div><div class="res-val" id="dt-r-fob">—</div><div class="res-sub">USD declared</div></div>
+              <div class="res-item"><div class="res-lbl">Total Duty</div><div class="res-val" id="dt-r-duty">—</div><div class="res-sub" id="dt-r-duty-sub">base + tariff</div></div>
+              <div class="res-item"><div class="res-lbl">Freight (incl. GST)</div><div class="res-val" id="dt-r-freight">—</div><div class="res-sub">INR</div></div>
+              <div class="res-item"><div class="res-lbl">Est. Total Landed Cost</div><div class="res-val big" id="dt-r-total">—</div><div class="res-sub">INR approx.</div></div>
+            </div>
+            <div class="info-box blue" style="margin-top:16px;margin-bottom:0">
+              <span class="info-icon">ℹ️</span>
+              <span id="dt-r-breakdown">Breakdown will appear here.</span>
+            </div>
+            <div class="result-footer">
+              <div class="result-note">Duty estimates are indicative. Actual duties depend on customs classification, applicable FTAs, and importer of record. Exchange rate: <span id="rate-display">1 USD = <strong>₹84</strong> <span style="opacity:.55;font-weight:300">· Loading live rate…</span></span></div>
+              <a href="index.html#cta" class="btn btn-amber">Get Exact Quote →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         EXTERNAL CALCULATORS
+    ════════════════════════════════════ -->
+    <div class="calc-section reveal" id="sec-external">
+      <div class="section-label"><div class="section-label-line"></div><span>Partner & Existing Tools</span></div>
+      <div class="section-title">More <em>Calculators</em></div>
+      <div class="section-desc">Additional rate calculators for UK, Canada, India Post, and our Lite customer portal.</div>
+
+      <div class="ext-grid">
+        <div class="ext-card" id="sec-uk">
+          <div class="ext-icon">🇬🇧</div>
+          <h4>United Kingdom</h4>
+          <p>Calculate shipping rates to the UK with our dedicated sales team calculator, including all UK-specific surcharges and VAT guidance.</p>
+          <a href="https://xindus-uk-sales-team-calculator.vercel.app/" target="_blank" rel="noopener">Open UK Calculator ↗</a>
+        </div>
+        <div class="ext-card" id="sec-canada">
+          <div class="ext-icon">🇨🇦</div>
+          <h4>Canada</h4>
+          <p>Rates for shipments to Canada via our India Post partnership network. Enter weight and destination province for accurate estimates.</p>
+          <a href="https://xindus-indiapost-rates.netlify.app/" target="_blank" rel="noopener">Open Canada / India Post ↗</a>
+        </div>
+        <div class="ext-card" id="sec-indiapost">
+          <div class="ext-icon">🌐</div>
+          <h4>India Post — All Countries</h4>
+          <p>For all countries outside our 4 direct-service nations, we partner with India Post. Use this portal to calculate rates to 200+ destinations.</p>
+          <a href="https://xindus-indiapost-rates.netlify.app/" target="_blank" rel="noopener">Open India Post Rates ↗</a>
+        </div>
+        <div class="ext-card">
+          <div class="ext-icon">💼</div>
+          <h4>USA Lite — Customer Portal</h4>
+          <p>Dedicated calculator for Xindus Lite USA customers with enterprise rate access and multi-piece shipment support.</p>
+          <a href="https://xindus-lite-customers-rates.vercel.app/" target="_blank" rel="noopener">Open Lite Portal ↗</a>
+        </div>
+        <div class="ext-card">
+          <div class="ext-icon">📊</div>
+          <h4>Export Duty Calculator</h4>
+          <p>Estimate export duties, drawback claims, and compliance requirements for goods exported from India across various HS code categories.</p>
+          <a href="https://export-duty-calculator-xindus.netlify.app/" target="_blank" rel="noopener">Open Export Duty Tool ↗</a>
+        </div>
+        <div class="ext-card" style="background:var(--navy);border-color:transparent">
+          <div class="ext-icon">✉️</div>
+          <h4 style="color:#fff">Need a Custom Quote?</h4>
+          <p style="color:rgba(255,255,255,.5)">Can't find your destination or have a complex shipment? Our team responds within 2 hours on business days.</p>
+          <a href="index.html#cta" style="background:var(--amber);color:#fff;border-color:var(--amber)">Contact Us →</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</div><!-- /calc-page -->
+
+<!-- FOOTER -->
+<footer style="background:#141e34;padding:40px 5% 30px">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.25);font-weight:300">
+    <img src="logo_with_bg.svg" alt="Xindus" style="height:26px;width:auto;border-radius:4px"/>
+    <span>© 2025 Xindus Technologies Pvt. Ltd. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="index.html" style="color:rgba(255,255,255,.25);transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.25)'">Home</a>
+      <a href="blogs.html" style="color:rgba(255,255,255,.25);transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.25)'">Blog</a>
+      <a href="https://www.xindus.net" target="_blank" style="color:rgba(255,255,255,.25);transition:color .2s" onmouseover="this.style.color='rgba(255,255,255,.6)'" onmouseout="this.style.color='rgba(255,255,255,.25)'">xindus.net</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+// RATE DATA
+// ══════════════════════════════════════
+
+// USA EXPRESS — weight in kg, rate in ₹ (excl. GST)
+const USA_EXPRESS = [
+  [0,0.1,633.15],[0.1,0.2,690.9],[0.2,0.3,767.55],[0.3,0.4,849.45],[0.4,0.5,980.7],
+  [0.5,0.6,1057.35],[0.6,0.7,1116.15],[0.7,0.8,1152.9],[0.8,0.9,1183.35],[0.9,1,1426.95],
+  [1,1.1,1443.75],[1.1,1.2,1557.15],[1.2,1.3,1577.1],[1.3,1.4,1709.4],[1.4,1.5,1752.45],
+  [1.5,1.6,1780.8],[1.6,1.7,1936.2],[1.7,1.8,1978.2],[1.8,1.9,2009.7],[1.9,2,2054.85],
+  [2,2.5,2378.25],[2.5,3,2863.35],[3,3.5,3186.75],[3.5,4,3488.1],[4,4.5,3993.15],
+  [4.5,5,4394.25],[5,5.5,4476.15],[5.5,6,5073.6],[6,6.5,5341.35],[6.5,7,5655.3],
+  [7,7.5,6216],[7.5,8,6393.45],[8,8.5,6553.05],[8.5,9,7236.6],[9,9.5,7277.55],[9.5,10,8009.4]
+];
+
+// USA LITE — slab rates up to 10 kg, then per-kg rate for >10 kg
+const USA_LITE_SLAB = [
+  [0,0.05,369],[0.05,0.1,396],[0.1,0.15,442],[0.15,0.2,466],[0.2,0.25,493],
+  [0.25,0.3,548],[0.3,0.35,585],[0.35,0.4,628],[0.4,0.45,654],[0.45,0.5,679],
+  [0.5,0.6,838],[0.6,0.7,883],[0.7,0.8,928],[0.8,0.9,974],[0.9,1,1084],
+  [1,1.1,1128],[1.1,1.2,1174],[1.2,1.3,1219],[1.3,1.4,1319],[1.4,1.5,1364],
+  [1.5,1.6,1410],[1.6,1.7,1454],[1.7,1.8,1500],[1.8,1.9,1593],[1.9,2,1638],
+  [2,2.5,1836],[2.5,3,2091],[3,3.5,2378],[3.5,4,2651],[4,4.5,2992],
+  [4.5,5,3294],[5,5.5,3576],[5.5,6,3861],[6,6.5,4146],[6.5,7,4430],
+  [7,7.5,4746],[7.5,8,5029],[8,8.5,5313],[8.5,9,5673],[9,9.5,5859],[9.5,10,5857]
+];
+// Per-kg rates for Lite (>10 kg): [from_kg, to_kg, rate_per_kg]
+const USA_LITE_PERKG = [
+  [10,15,571],[15,30,571],[30,70,563],[70,100,554],[100,Infinity,546]
+];
+
+// AUSTRALIA XPRESS — weight in grams in rate card; stored as [from_g, to_g, rate_inr]
+const AUS_XPRESS = [
+  [0,100,741],[100,200,846],[200,300,884],[300,400,922],[400,500,964],
+  [500,1000,1183],[1000,1500,1392],[1500,2000,1629],[2000,2500,2218],[2500,3000,2256],
+  [3000,3500,2864],[3500,4000,2883],[4000,4500,3463],[4500,5000,3387],
+  [5000,5500,4080],[5500,6000,4090],[6000,6500,4650],[6500,7000,4688],
+  [7000,7500,5277],[7500,8000,5306],[8000,8500,5895],[8500,9000,5942],
+  [9000,9500,6493],[9500,10000,6522],
+  // >10 kg: per-kg rates stored separately
+  [10000,15000,632],[15000,30000,622],[30000,70000,613],[70000,100000,603]
+];
+
+// HSN / Product duty database
+const HSN_DB = [
+  {code:'6109',desc:'T-shirts, singlets, tank tops (Cotton)',baseDuty:12,usTariff:15},
+  {code:'6203',desc:'Men\'s suits, jackets, trousers (Cotton)',baseDuty:12,usTariff:12},
+  {code:'6204',desc:'Women\'s suits, dresses, skirts',baseDuty:12,usTariff:12},
+  {code:'6108',desc:'Lingerie & nightwear',baseDuty:12,usTariff:15},
+  {code:'6403',desc:'Leather footwear',baseDuty:10,usTariff:8.5},
+  {code:'6404',desc:'Sports shoes, textile uppers',baseDuty:10,usTariff:37.5},
+  {code:'8471',desc:'Laptops, computers, tablets',baseDuty:0,usTariff:0},
+  {code:'8517',desc:'Mobile phones, smartphones',baseDuty:0,usTariff:0},
+  {code:'8518',desc:'Headphones, earphones, microphones',baseDuty:5,usTariff:4.9},
+  {code:'9503',desc:'Toys, games, puzzles',baseDuty:0,usTariff:0},
+  {code:'7113',desc:'Jewellery (gold, silver, gemstone)',baseDuty:6.5,usTariff:6.5},
+  {code:'3304',desc:'Beauty products, makeup, cosmetics',baseDuty:10,usTariff:5},
+  {code:'6302',desc:'Bed linen, table linen, towels',baseDuty:12,usTariff:15},
+  {code:'4202',desc:'Bags, handbags, wallets, purses',baseDuty:10,usTariff:15.9},
+  {code:'9401',desc:'Chairs, seats, furniture',baseDuty:5,usTariff:14},
+  {code:'3926',desc:'Plastic articles, home decor items',baseDuty:10,usTariff:6},
+  {code:'8301',desc:'Padlocks, locks, keys (metal)',baseDuty:7.5,usTariff:5.7},
+  {code:'2106',desc:'Food preparations, supplements',baseDuty:30,usTariff:6.4},
+  {code:'1211',desc:'Spices, herbs, medicinal plants',baseDuty:30,usTariff:0},
+  {code:'5208',desc:'Woven cotton fabrics',baseDuty:12,usTariff:8.4},
+  {code:'8544',desc:'Cables, wires, electrical conductors',baseDuty:7.5,usTariff:2.6},
+  {code:'8543',desc:'Electronic machines, PCBs',baseDuty:7.5,usTariff:2},
+  {code:'3401',desc:'Soap, organic surface-active products',baseDuty:10,usTariff:0},
+  {code:'4901',desc:'Printed books, brochures, leaflets',baseDuty:0,usTariff:0},
+  {code:'9606',desc:'Buttons, clasps, buckles',baseDuty:10,usTariff:4.5},
+  {code:'6306',desc:'Tarpaulins, awnings, tents',baseDuty:12,usTariff:8.8},
+  {code:'8414',desc:'Fans, blowers, air pumps',baseDuty:7.5,usTariff:0},
+  {code:'3820',desc:'Anti-freeze preparations',baseDuty:10,usTariff:5},
+  {code:'8708',desc:'Auto parts, vehicle accessories',baseDuty:15,usTariff:25},
+  {code:'2709',desc:'Petroleum products',baseDuty:0,usTariff:10.5},
+];
+
+const GST = 0.18;
+// Live USD/INR rate — fetched from open exchange API on page load
+let USD_INR = 84; // fallback default
+let rateLastUpdated = '';
+async function fetchUSDINR() {
+  try {
+    // Using frankfurter.app - free, no key required
+    const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=INR');
+    const d = await r.json();
+    if (d && d.rates && d.rates.INR) {
+      USD_INR = d.rates.INR;
+      rateLastUpdated = new Date().toLocaleString('en-IN', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      const el = document.getElementById('rate-display');
+      if(el) el.innerHTML = `1 USD = <strong>₹${USD_INR.toFixed(2)}</strong> <span style="opacity:.55;font-weight:300">· Live rate as of ${rateLastUpdated}</span>`;
+    }
+  } catch(e) {
+    console.warn('Currency fetch failed, using fallback ₹84');
+    const el = document.getElementById('rate-display');
+    if(el) el.innerHTML = `1 USD = <strong>₹${USD_INR.toFixed(2)}</strong> <span style="opacity:.55;font-weight:300">· Fallback rate (network unavailable)</span>`;
+  }
+}
+
+// ══════════════════════════════════════
+// UTILITY FUNCTIONS
+// ══════════════════════════════════════
+const g = id => document.getElementById(id);
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const fmtUSD = n => '$' + n.toFixed(2);
+
+function dimCheck(l,w,h,errId){
+  const dims = [l,w,h].sort((a,b)=>b-a);
+  const errs=[];
+  if(dims[0]>120) errs.push(`Longest side ${dims[0]} cm exceeds 120 cm limit`);
+  if(dims[1]>90)  errs.push(`2nd longest side ${dims[1]} cm exceeds 90 cm limit`);
+  if(dims[2]>90)  errs.push(`3rd longest side ${dims[2]} cm exceeds 90 cm limit`);
+  const el=g(errId);
+  if(errs.length){el.innerHTML='⚠ '+errs.join('<br>⚠ ');el.classList.add('show');return false;}
+  el.classList.remove('show');return true;
+}
+
+function volWeight(l,w,h){return (l*w*h)/5000;}
+
+function showSurcharge(id, actualPerPiece){
+  const el=g(id);
+  if(actualPerPiece>22){el.classList.add('show');}else{el.classList.remove('show');}
+}
+
+function toggleTable(id){
+  const el=g(id); el.classList.toggle('open');
+}
+
+function populateTables(){
+  // USA Express table
+  const uet=g('ue-table-body');
+  USA_EXPRESS.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${r[0]}–${r[1]} kg</td><td>₹${r[2].toLocaleString()}</td>`; uet.appendChild(tr); });
+  // USA Lite table
+  const ult=g('ul-table-body');
+  USA_LITE_SLAB.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${r[0]}–${r[1]} kg</td><td>₹${r[2].toLocaleString()}</td>`; ult.appendChild(tr); });
+  USA_LITE_PERKG.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${r[0]}–${r[1]===Infinity?'100+':r[1]} kg</td><td>₹${r[2]}/kg</td>`; ult.appendChild(tr); });
+  // AUS table
+  const aut=g('au-table-body');
+  AUS_XPRESS.forEach(r=>{
+    const fromKg=(r[0]/1000).toFixed(1), toKg=r[1]>=10000?(r[1]/1000).toFixed(0)+'+':(r[1]/1000).toFixed(1);
+    const rateStr=r[0]>=10000?`₹${r[2]}/kg`:`₹${r[2]}`;
+    const tr=document.createElement('tr'); tr.innerHTML=`<td>${fromKg}–${toKg} kg</td><td>${rateStr}</td>`; aut.appendChild(tr);
+  });
+}
+
+// ── USA EXPRESS ──
+function lookupUSAExpress(kg){
+  for(const r of USA_EXPRESS){ if(kg>r[0] && kg<=r[1]) return r[2]; }
+  // If exactly 0 or >10, return null
+  return null;
+}
+function calcUSAExpress(){
+  const l=+g('ue-l').value,w=+g('ue-w').value,h=+g('ue-h').value,a=+g('ue-a').value,p=+g('ue-p').value||1;
+  if(!l||!w||!h||!a) return;
+  if(!dimCheck(l,w,h,'ue-err')) return;
+  const vol=volWeight(l,w,h);
+  const ch=Math.max(vol,a);
+  if(ch>10){
+    g('ue-err').innerHTML='⚠ Express max weight is 10 kg chargeable. Use USA Lite for heavier shipments.';
+    g('ue-err').classList.add('show');g('ue-result').classList.remove('show');return;
+  }
+  g('ue-err').classList.remove('show');
+  const rate=lookupUSAExpress(ch);
+  if(!rate){g('ue-result').classList.remove('show');return;}
+  const base=rate, total=(base*(1+GST))*p;
+  g('ue-vol').textContent=vol.toFixed(2)+' kg';
+  g('ue-ch').textContent=ch.toFixed(2)+' kg';
+  g('ue-ch-basis').textContent=ch>vol?'Actual weight basis':'Volumetric basis';
+  g('ue-base').textContent=fmt(base);
+  g('ue-total').textContent=fmt(total);
+  g('ue-pieces-note').textContent=`for ${p} piece${p>1?'s':''}`;
+  g('ue-result').classList.add('show');
+  showSurcharge('ue-surcharge',a);
+  highlightTable('ue-table-body',ch);
+}
+
+// ── USA LITE ──
+function lookupUSALite(kg){
+  if(kg<=10){ for(const r of USA_LITE_SLAB){ if(kg>r[0]&&kg<=r[1]) return {type:'slab',rate:r[2]}; } }
+  else { for(const r of USA_LITE_PERKG){ if(kg>r[0]&&kg<=r[1]) return {type:'perkg',rate:r[2]}; } }
+  return null;
+}
+function calcUSALite(){
+  const l=+g('ul-l').value,w=+g('ul-w').value,h=+g('ul-h').value,a=+g('ul-a').value,p=+g('ul-p').value||1;
+  if(!l||!w||!h||!a) return;
+  if(!dimCheck(l,w,h,'ul-err')) return;
+  g('ul-err').classList.remove('show');
+  const vol=volWeight(l,w,h);
+  const ch=Math.max(vol,a);
+  const result=lookupUSALite(ch);
+  if(!result){g('ul-result').classList.remove('show');return;}
+  let base=result.type==='slab'?result.rate:result.rate*ch;
+  const total=(base*(1+GST))*p;
+  g('ul-vol').textContent=vol.toFixed(2)+' kg';
+  g('ul-ch').textContent=ch.toFixed(2)+' kg';
+  g('ul-ch-basis').textContent=ch>vol?'Actual weight basis':'Volumetric basis';
+  g('ul-base').textContent=fmt(base);
+  g('ul-total').textContent=fmt(total);
+  g('ul-pieces-note').textContent=`for ${p} piece${p>1?'s':''}`;
+  g('ul-result').classList.add('show');
+  showSurcharge('ul-surcharge',a);
+}
+
+// ── AUSTRALIA ──
+function lookupAUS(grams){
+  // For <=10000g: fixed slab rate
+  for(const r of AUS_XPRESS){
+    if(r[0]<10000 && grams>r[0] && grams<=r[1]) return {type:'slab',rate:r[2]};
+  }
+  // For >10000g: per-kg rate
+  for(const r of AUS_XPRESS){
+    if(r[0]>=10000 && grams>r[0] && grams<=r[1]) return {type:'perkg',rate:r[2]};
+  }
+  return null;
+}
+function calcAUS(){
+  const l=+g('au-l').value,w=+g('au-w').value,h=+g('au-h').value,a=+g('au-a').value,p=+g('au-p').value||1;
+  if(!l||!w||!h||!a) return;
+  if(!dimCheck(l,w,h,'au-err')) return;
+  g('au-err').classList.remove('show');
+  const vol=volWeight(l,w,h);
+  const ch=Math.max(vol,a);
+  const chGrams=ch*1000;
+  const result=lookupAUS(chGrams);
+  if(!result){g('au-result').classList.remove('show');return;}
+  let base=result.type==='slab'?result.rate:result.rate*ch;
+  const total=(base*(1+GST))*p;
+  g('au-vol').textContent=vol.toFixed(2)+' kg';
+  g('au-ch').textContent=ch.toFixed(2)+' kg';
+  g('au-ch-basis').textContent=ch>vol?'Actual weight basis':'Volumetric basis';
+  g('au-base').textContent=fmt(base);
+  g('au-total').textContent=fmt(total);
+  g('au-pieces-note').textContent=`for ${p} piece${p>1?'s':''}`;
+  g('au-result').classList.add('show');
+  showSurcharge('au-surcharge',a);
+}
+
+// ── VOLUMETRIC ──
+function calcVol(){
+  const l=+g('vw-l').value,w=+g('vw-w').value,h=+g('vw-h').value,a=+g('vw-a').value,p=+g('vw-p').value||1;
+  if(!l||!w||!h||!a) return;
+  if(!dimCheck(l,w,h,'vw-err')) return;
+  g('vw-err').classList.remove('show');
+  const vol=volWeight(l,w,h), at=a*p, vt=vol*p, ch=Math.max(vt,at);
+  g('vw-vol').textContent=vol.toFixed(2)+' kg';
+  g('vw-act').textContent=at.toFixed(2)+' kg';
+  g('vw-ch').textContent=ch.toFixed(2)+' kg';
+  g('vw-basis').textContent=ch>vt?'Actual weight basis':'Volumetric basis';
+  g('vw-result').classList.add('show');
+  showSurcharge('vw-surcharge',a);
+}
+
+// ── HSN SEARCH ──
+let selectedHSN=null;
+function hsnSearch(){
+  const q=g('dt-hsn').value.toLowerCase().trim();
+  const drop=g('hsn-drop');
+  if(!q){drop.classList.remove('open');return;}
+  const matches=HSN_DB.filter(h=>h.desc.toLowerCase().includes(q)||h.code.includes(q)).slice(0,8);
+  if(!matches.length){drop.classList.remove('open');return;}
+  drop.innerHTML=matches.map(h=>`
+    <div class="hsn-item" onclick="selectHSN('${h.code}')">
+      <span class="hsn-code">${h.code}</span>
+      <span class="hsn-desc">${h.desc}</span>
+      <span class="hsn-duty">${h.baseDuty}%${h.usTariff?'+'+h.usTariff+'%':''}</span>
+    </div>`).join('');
+  drop.classList.add('open');
+  window._hsnMatches=matches;
+}
+function selectHSN(code){
+  const h=HSN_DB.find(x=>x.code===code);
+  if(!h) return;
+  selectedHSN=h;
+  g('dt-hsn').value=h.desc+' (HSN '+h.code+')';
+  g('dt-base-duty').value=h.baseDuty;
+  g('dt-tariff').value=h.usTariff||0;
+  g('dt-base-duty-hint').textContent='Auto-filled from HSN '+h.code+' — you may override';
+  g('hsn-drop').classList.remove('open');
+  updateDutyCountry();
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.fg-relative'))g('hsn-drop').classList.remove('open');});
+
+function updateDutyCountry(){
+  const c=g('dt-country').value;
+  const tw=g('dt-tariff-wrap');
+  tw.style.display=c==='US'?'':'none'; // US tariff always 10%, only show for USA
+}
+
+// ── DUTY CALCULATOR ──
+function calcDuty(){
+  const fob=+g('dt-fob').value;
+  const base=+g('dt-base-duty').value||0;
+  const tariff=(g('dt-country').value==='US'?10:0); // US tariff fixed at 10%
+  const freightINR=+g('dt-freight').value||0;
+  const country=g('dt-country').value;
+
+  if(fob<1){
+    g('dt-fob-warn').style.display='flex';
+    g('dt-result').classList.remove('show');return;
+  }
+  g('dt-fob-warn').style.display='none';
+
+  const fobINR=fob*USD_INR;
+  const totalDutyPct=(base+tariff)/100;
+  const dutyAmt=fobINR*totalDutyPct;
+  const totalLanded=fobINR+dutyAmt+freightINR;
+
+  const countryNames={US:'United States',UK:'United Kingdom',AU:'Australia',CA:'Canada'};
+  const breakdown=`FOB ₹${fobINR.toLocaleString('en-IN')} + Import Duty ${base}%${tariff?'+'+tariff+'% US Tariff':''} = ₹${Math.round(dutyAmt).toLocaleString('en-IN')} + Freight ₹${Math.round(freightINR).toLocaleString('en-IN')} → Total ₹${Math.round(totalLanded).toLocaleString('en-IN')}`;
+
+  g('dt-r-fob').textContent=fmtUSD(fob)+' (₹'+Math.round(fobINR).toLocaleString('en-IN')+')';
+  g('dt-r-duty').textContent=fmt(dutyAmt);
+  g('dt-r-duty-sub').textContent=`${base}% base${tariff?' + '+tariff+'% tariff':''} on FOB`;
+  g('dt-r-freight').textContent=freightINR?fmt(freightINR):'Not entered';
+  g('dt-r-total').textContent=fmt(totalLanded);
+  g('dt-r-breakdown').textContent=breakdown;
+  g('dt-result').classList.add('show');
+}
+function resetDuty(){
+  ['dt-fob','dt-base-duty','dt-tariff','dt-freight'].forEach(id=>g(id).value='');
+  g('dt-hsn').value=''; selectedHSN=null;
+  g('dt-result').classList.remove('show');
+  g('dt-fob-warn').style.display='none';
+}
+
+// ── RATE TABLE ROW HIGHLIGHT ──
+function highlightTable(tbodyId, ch){
+  const rows=document.querySelectorAll('#'+tbodyId+' tr');
+  rows.forEach(r=>r.classList.remove('highlight'));
+  // Find which slab we used and highlight
+  for(const r of rows){
+    const txt=r.cells[0].textContent;
+    const parts=txt.match(/([\d.]+)–([\d.]+)/);
+    if(parts && ch>+parts[1] && ch<=+parts[2]){r.classList.add('highlight');break;}
+  }
+}
+
+// ══════════════════════════════════════
+// NAV + SCROLL + REVEAL
+// ══════════════════════════════════════
+window.addEventListener('scroll',()=>g('nav').classList.toggle('scrolled',scrollY>20));
+g('burger').addEventListener('click',()=>g('mobMenu').classList.toggle('open'));
+function closeMenu(){g('mobMenu').classList.remove('open');}
+
+new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'),i*80);});
+},{threshold:0.08}).observe || null;
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'),i*80);});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Initialise on load
+updateDutyCountry();
+populateTables();
+fetchUSDINR();
+</script>
+</body>
+</html>

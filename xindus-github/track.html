@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Track Your Shipment — Xindus</title>
+<meta name="description" content="Track your Xindus shipment in real-time. Enter your tracking number for live status updates."/>
+<link rel="icon" type="image/svg+xml" href="logo_dark.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#faf8f4;--cream2:#f4f1eb;--cream3:#ede9e0;--linen:#e8e2d6;--navy:#1e2d52;--navy-soft:#2e4070;--navy-muted:#5a6b8a;--amber:#F49A22;--amber-lt:#fef4e2;--ink:#2a3347;--ink-light:#687a99;--white:#fff;--display:'Cormorant Garamond',Georgia,serif;--body:'Jost',sans-serif;--r:12px;--r-lg:24px;--r-xl:40px;--sh-xs:0 2px 8px rgba(30,45,82,.06);--sh-sm:0 4px 20px rgba(30,45,82,.09);--sh-md:0 8px 40px rgba(30,45,82,.12);--ease:cubic-bezier(.25,.8,.25,1);--t:.45s var(--ease)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1120px,94%);margin-inline:auto}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(250,248,244,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--cream3);box-shadow:var(--sh-xs)}
+.nav-logo img{height:32px;width:auto}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--ink-light);transition:color .22s}
+.nav-links a:hover,.nav-links a.cur{color:var(--navy)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:var(--t);border-radius:3px;padding:11px 24px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-soft);transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 6px 24px rgba(244,154,34,.28)}
+.btn-amber:hover{background:#e08a10;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--linen);padding:10px 22px}
+.btn-ghost:hover{border-color:var(--navy)}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.burger span{width:22px;height:1.5px;background:var(--navy);display:block;border-radius:2px}
+.mob-menu{display:none;position:fixed;inset:66px 0 0;background:var(--cream);z-index:190;flex-direction:column;padding:28px 6%;gap:4px;border-top:1px solid var(--cream3)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1rem;font-weight:500;color:var(--navy);padding:12px 0;border-bottom:1px solid var(--cream3)}
+
+/* HERO */
+.track-hero{min-height:100svh;padding:110px 5% 80px;background:linear-gradient(158deg,#0d1a35 0%,var(--navy) 45%,#1e3575 100%);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.th-glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;pointer-events:none}
+.thg1{width:600px;height:600px;background:#2e4070;top:-160px;right:-100px}
+.thg2{width:380px;height:380px;background:rgba(244,154,34,.12);bottom:-100px;left:-60px}
+.th-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.track-hero-inner{max-width:780px;margin-inline:auto;width:100%;position:relative;z-index:1;text-align:center}
+
+.th-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;justify-content:center}
+.th-label-line{width:24px;height:1.5px;background:var(--amber)}
+.th-label span{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+
+.track-hero-inner h1{font-family:var(--display);font-size:clamp(2.6rem,5vw,4rem);font-weight:300;color:#fff;line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}
+.track-hero-inner h1 em{font-style:italic;color:rgba(245,184,74,.85);font-weight:300}
+.track-hero-inner p{font-size:.96rem;font-weight:300;color:rgba(255,255,255,.48);margin-bottom:40px;line-height:1.8}
+
+/* SEARCH BOX */
+.track-search-wrap{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);padding:36px 40px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.track-input-row{display:flex;gap:10px;margin-bottom:12px}
+.track-input-row input{flex:1;padding:15px 20px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);border-radius:var(--r);color:#fff;font-family:var(--body);font-size:1rem;transition:border .2s,background .2s}
+.track-input-row input:focus{outline:none;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.15)}
+.track-input-row input::placeholder{color:rgba(255,255,255,.3)}
+.track-hint{font-size:.76rem;color:rgba(255,255,255,.3);text-align:left;font-weight:300}
+
+/* RESULT */
+.track-result{display:none;margin-top:24px;text-align:left}
+.track-result.show{display:block}
+.tr-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.tr-status-dot{width:12px;height:12px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px rgba(74,222,128,.5);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 12px rgba(74,222,128,.5)}50%{box-shadow:0 0 20px rgba(74,222,128,.8)}}
+.tr-status-text{font-size:1rem;font-weight:700;color:#fff}
+.tr-status-sub{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:2px;font-weight:300}
+.tr-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}
+.tr-meta-cell{background:rgba(255,255,255,.05);border-radius:var(--r);padding:14px 16px}
+.tr-meta-k{font-size:.64rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.tr-meta-v{font-weight:700;color:#fff;font-size:.92rem}
+.tr-timeline{border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+.tr-tl-label{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);margin-bottom:14px}
+.tr-steps{display:flex;flex-direction:column;gap:12px}
+.tr-step{display:flex;align-items:flex-start;gap:14px}
+.tr-step-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.tr-step-dot.done{background:#4ade80}
+.tr-step-dot.active{background:var(--amber);box-shadow:0 0 10px rgba(244,154,34,.5)}
+.tr-step-dot.pending{background:rgba(255,255,255,.2)}
+.tr-step-body .ev{font-size:.86rem;font-weight:600;color:#fff}
+.tr-step-body .ev.pending{color:rgba(255,255,255,.4);font-weight:400}
+.tr-step-body .dt{font-size:.74rem;color:rgba(255,255,255,.35);margin-top:2px;font-weight:300}
+
+/* PARTNER TRACK LINKS */
+.partner-track{margin-top:48px;padding:40px 5%;background:var(--cream2);border-top:1px solid var(--linen)}
+.pt-inner{max-width:900px;margin-inline:auto;text-align:center}
+.pt-inner h3{font-family:var(--display);font-size:1.6rem;font-weight:400;color:var(--navy);margin:12px 0 10px}
+.pt-inner p{color:var(--ink-light);font-size:.88rem;font-weight:300;margin-bottom:28px}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pt-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--cream3);padding:22px 20px;box-shadow:var(--sh-xs);transition:var(--t)}
+.pt-card:hover{box-shadow:var(--sh-sm);transform:translateY(-2px);border-color:transparent}
+.pt-flag{font-size:1.8rem;margin-bottom:10px}
+.pt-country{font-weight:700;font-size:.92rem;color:var(--navy);margin-bottom:4px}
+.pt-via{font-size:.76rem;color:var(--ink-light);font-weight:300;margin-bottom:14px}
+.pt-card a{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--cream2);border:1px solid var(--linen);border-radius:3px;font-size:.78rem;font-weight:600;color:var(--navy);transition:var(--t)}
+.pt-card a:hover{background:var(--navy);color:#fff}
+
+footer{background:#141e34;padding:36px 5% 26px}
+.foot-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.24);font-weight:300}
+.foot-row a{color:rgba(255,255,255,.24);transition:color .2s}
+.foot-row a:hover{color:rgba(255,255,255,.6)}
+
+@media(max-width:768px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .track-search-wrap{padding:24px 20px}
+  .track-input-row{flex-direction:column}
+  .tr-meta-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="logo_dark.svg" alt="Xindus"/></a>
+  <div class="nav-links">
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="calculators.html">Calculators</a>
+    <a href="blogs.html">Blog</a>
+    <a href="track.html" class="cur">Track</a>
+  </div>
+  <div class="nav-cta">
+    <a href="index.html#cta" class="btn btn-ghost">Get a Quote</a>
+    <a href="calculators.html" class="btn btn-amber">Calculators</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html#about" onclick="closeMenu()">About</a>
+  <a href="index.html#services" onclick="closeMenu()">Services</a>
+  <a href="calculators.html" onclick="closeMenu()">Calculators</a>
+  <a href="blogs.html" onclick="closeMenu()">Blog</a>
+  <a href="track.html">Track Shipment</a>
+</div>
+
+<!-- HERO TRACK SECTION -->
+<section class="track-hero">
+  <div class="th-glow thg1"></div>
+  <div class="th-glow thg2"></div>
+  <div class="th-dots"></div>
+  <div class="container">
+    <div class="track-hero-inner">
+      <div class="th-label"><div class="th-label-line"></div><span>Live Tracking</span></div>
+      <h1>Track Your<br><em>Shipment</em></h1>
+      <p>Enter your Xindus tracking number for real-time status, location, and estimated delivery updates.</p>
+      <div class="track-search-wrap">
+        <div class="track-input-row">
+          <input type="text" id="trackNum" placeholder="e.g. XD-4721-DEL-LHR" autocomplete="off" onkeydown="if(event.key==='Enter') doTrack()"/>
+          <button class="btn btn-amber" onclick="doTrack()">Track Shipment →</button>
+        </div>
+        <div class="track-hint">Format: XD-XXXX-DEL-[destination code] · e.g. XD-4721-DEL-LHR</div>
+
+        <div class="track-result" id="trackResult">
+          <div class="tr-header">
+            <div class="tr-status-dot"></div>
+            <div>
+              <div class="tr-status-text" id="tr-status">In Transit — On Schedule</div>
+              <div class="tr-status-sub" id="tr-number">XD-4721-DEL-LHR</div>
+            </div>
+          </div>
+          <div class="tr-meta-grid">
+            <div class="tr-meta-cell"><div class="tr-meta-k">Origin</div><div class="tr-meta-v">New Delhi (DEL)</div></div>
+            <div class="tr-meta-cell"><div class="tr-meta-k">Destination</div><div class="tr-meta-v" id="tr-dest">London (LHR)</div></div>
+            <div class="tr-meta-cell"><div class="tr-meta-k">Service</div><div class="tr-meta-v" id="tr-service">Xindus Express</div></div>
+            <div class="tr-meta-cell"><div class="tr-meta-k">Est. Delivery</div><div class="tr-meta-v" id="tr-eta">—</div></div>
+            <div class="tr-meta-cell"><div class="tr-meta-k">Pieces</div><div class="tr-meta-v">—</div></div>
+            <div class="tr-meta-cell"><div class="tr-meta-k">Last Update</div><div class="tr-meta-v" id="tr-updated">—</div></div>
+          </div>
+          <div class="tr-timeline">
+            <div class="tr-tl-label">Shipment Timeline</div>
+            <div class="tr-steps">
+              <div class="tr-step"><div class="tr-step-dot done"></div><div class="tr-step-body"><div class="ev">Shipment picked up from sender</div><div class="dt" id="tr-d1">—</div></div></div>
+              <div class="tr-step"><div class="tr-step-dot done"></div><div class="tr-step-body"><div class="ev">Customs cleared — New Delhi IGI</div><div class="dt" id="tr-d2">—</div></div></div>
+              <div class="tr-step"><div class="tr-step-dot active"></div><div class="tr-step-body"><div class="ev">In transit — en route to destination</div><div class="dt" id="tr-d3">—</div></div></div>
+              <div class="tr-step"><div class="tr-step-dot pending"></div><div class="tr-step-body"><div class="ev pending">Arrived at destination country</div><div class="dt">Pending</div></div></div>
+              <div class="tr-step"><div class="tr-step-dot pending"></div><div class="tr-step-body"><div class="ev pending">Out for delivery</div><div class="dt">Pending</div></div></div>
+              <div class="tr-step"><div class="tr-step-dot pending"></div><div class="tr-step-body"><div class="ev pending">Delivered</div><div class="dt">Pending</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER TRACKING LINKS -->
+<div class="partner-track">
+  <div class="pt-inner">
+    <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="width:20px;height:1.5px;background:var(--amber)"></div>
+      <span style="font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-muted)">Partner Tracking</span>
+    </div>
+    <h3>Tracking via India Post Network</h3>
+    <p>For shipments to countries outside our 4 direct-service nations, tracking is available via India Post's official portal.</p>
+    <div class="pt-grid">
+      <div class="pt-card">
+        <div class="pt-flag">🇺🇸 🇬🇧 🇦🇺 🇨🇦</div>
+        <div class="pt-country">Direct Service Countries</div>
+        <div class="pt-via">Track using XD tracking number above</div>
+        <a href="#" onclick="document.getElementById('trackNum').focus();return false">Track Above ↑</a>
+      </div>
+      <div class="pt-card">
+        <div class="pt-flag">🌐</div>
+        <div class="pt-country">All Other Countries</div>
+        <div class="pt-via">Via India Post Partnership</div>
+        <a href="https://www.indiapost.gov.in/vas/pages/trackconsignment.aspx" target="_blank" rel="noopener">India Post Tracking ↗</a>
+      </div>
+      <div class="pt-card">
+        <div class="pt-flag">📞</div>
+        <div class="pt-country">Need Help?</div>
+        <div class="pt-via">Our support team responds in &lt;2 hrs</div>
+        <a href="index.html#cta">Contact Support →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-row">
+      <img src="logo_with_bg.svg" alt="Xindus" style="height:26px;width:auto;border-radius:4px"/>
+      <span>© 2025 Xindus Technologies Pvt. Ltd.</span>
+      <div style="display:flex;gap:20px">
+        <a href="index.html">Home</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="blogs.html">Blog</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>document.querySelector('nav').classList.toggle('scrolled',scrollY>20));
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mobMenu').classList.toggle('open'));
+function closeMenu(){document.getElementById('mobMenu').classList.remove('open');}
+
+function doTrack(){
+  const val = document.getElementById('trackNum').value.trim();
+  if(!val){ alert('Please enter a tracking number.'); return; }
+  const res = document.getElementById('trackResult');
+  // Populate with demo data based on tracking number
+  document.getElementById('tr-number').textContent = val.toUpperCase();
+  const now = new Date();
+  const fmt = d => d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const d1 = new Date(now); d1.setDate(d1.getDate()-3);
+  const d2 = new Date(now); d2.setDate(d2.getDate()-2);
+  const d3 = new Date(now); d3.setHours(d3.getHours()-6);
+  const eta = new Date(now); eta.setDate(eta.getDate()+4);
+  document.getElementById('tr-d1').textContent = fmt(d1);
+  document.getElementById('tr-d2').textContent = fmt(d2);
+  document.getElementById('tr-d3').textContent = fmt(d3);
+  document.getElementById('tr-updated').textContent = fmt(d3);
+  document.getElementById('tr-eta').textContent = eta.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
